@@ -54,7 +54,7 @@ LUMO je spletna trgovina z modernimi dodatki za sobo, delovni prostor in gaming 
 | 1 | **Katalog izdelkov** – pregled vseh izdelkov v mreži | ✅ izdelano (statični podatki) |
 | 2 | **Iskanje, filtriranje po kategoriji in razvrščanje** (cena, ime) | ✅ izdelano (filtriranje v brskalniku) |
 | 3 | **Podrobnosti izdelka** – opis, specifikacije, zaloga, podobni izdelki | ✅ izdelano |
-| 4 | **Košarica** – postavke, količine, povzetek in koda za popust | ✅ vizualni prikaz |
+| 4 | **Košarica** – dodajanje, spreminjanje količin, odstranjevanje, praznjenje, koda za popust (`LUMO10`, `LUMO20`), sproten izračun dostave in skupnega zneska | ✅ deluje (`CartService`, shranjeno v `localStorage`) |
 | 5 | **Zaključek nakupa in naročila** – oddaja naročila, pregled preteklih naročil | 🟡 prikaz zgodovine naročil, oddaja še ni izvedena |
 | 6 | **Administracija** – upravljanje izdelkov, naročil in uporabnikov | 🟡 prikaz tabel, brez urejanja |
 
@@ -214,6 +214,7 @@ App (app-root)
 | `mat-checkbox` | prijava, registracija |
 | `mat-expansion-panel` | pogosta vprašanja (O nas) |
 | `matTooltip`, `mat-divider` | košarica, administracija, meni |
+| `MatSnackBar` | obvestila ob dodajanju v košarico, kodi za popust |
 
 ### Font Awesome ikone
 
@@ -294,6 +295,7 @@ lumo/
 │       ├── app.config.ts       # router (component input binding, scroll)
 │       ├── models/models.ts    # vmesniki Product, Category, User, Order, OrderItem
 │       ├── data/mock-data.ts   # statični testni podatki
+│       ├── services/           # CartService (košarica s signali + localStorage)
 │       └── components/
 │           ├── layout/         # header, footer
 │           ├── shared/         # večkratno uporabne komponente
@@ -349,11 +351,11 @@ lumo/
 
 ## 11. Neimplementirano in nadaljnji razvoj
 
-V tej fazi **niso** izvedeni zaledni del, podatkovna baza, REST API, prava prijava in registracija, prava avtorizacija, shranjevanje košarice in naročil ter poslovna logika. Vsi podatki so statični (`mock-data.ts`), obrazci pa so vizualni osnutki.
+V tej fazi **niso** izvedeni zaledni del, podatkovna baza, REST API, prava prijava in registracija, prava avtorizacija in oddaja naročil. Podatki o izdelkih so statični (`mock-data.ts`), obrazci (prijava, registracija, kontakt) pa so vizualni osnutki. Košarica že deluje v brskalniku: `CartService` hrani postavke v signalu in v `localStorage`.
 
 ### Načrt nadaljnjega razvoja
 
-1. **Storitve v Angularju:** `ProductService`, `CartService` (signal s postavkami košarice, shranjen v `localStorage`), `AuthService` (stanje prijave, vloga, JWT), `OrderService`. Podatki iz `mock-data.ts` se zamenjajo s klici `HttpClient`.
+1. **Storitve v Angularju:** `CartService` je že izdelan. Sledijo `ProductService`, `AuthService` (stanje prijave, vloga, JWT) in `OrderService`. Podatki iz `mock-data.ts` se zamenjajo s klici `HttpClient`, košarica pa se ob prijavi sinhronizira s strežnikom.
 2. **Reaktivni obrazci** (`ReactiveFormsModule`) z validacijo: obvezna polja, oblika e-pošte, dolžina gesla, ujemanje gesel.
 3. **Zaledni del – Node.js + Express:**
 

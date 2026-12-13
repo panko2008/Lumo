@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,7 +16,7 @@ import {
   faRightFromBracket,
   faBoxOpen,
 } from '@fortawesome/free-solid-svg-icons';
-import { CART_ITEMS } from '../../../data/mock-data';
+import { CartService } from '../../../services/cart.service';
 
 @Component({
   selector: 'app-header',
@@ -52,6 +52,6 @@ export class Header {
     { path: '/kontakt', label: 'Kontakt', exact: false },
   ];
 
-  // Število izdelkov v košarici (za zdaj statično)
-  protected readonly cartCount = CART_ITEMS.reduce((sum, item) => sum + item.quantity, 0);
+  // Število izdelkov v košarici (sproti iz CartService)
+  protected readonly cartCount = inject(CartService).count;
 }

@@ -11,7 +11,7 @@
   <div class="body">
     <a class="name" [routerLink]="['/izdelek', product().id]">{{ product().name }}</a>
     <span class="price">{{ product().price | currency: 'EUR' }}</span>
-    <button mat-flat-button class="lumo-btn add">
+    <button mat-flat-button class="lumo-btn add" (click)="addToCart()">
       <fa-icon [icon]="faCartPlus" /> V košarico
     </button>
   </div>

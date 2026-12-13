@@ -68,3 +68,51 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clear {
+  color: var(--lumo-muted);
+}
+
+.clear fa-icon,
+.discount fa-icon {
+  margin-right: 6px;
+}
+
+.discount {
+  color: #1f9d55;
+  font-weight: 600;
+}
+
+.code {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.code mat-form-field {
+  flex: 1;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.empty fa-icon {
+  font-size: 3rem;
+  color: var(--lumo-primary);
+}
+
+.empty p {
+  margin: 0 0 12px;
+}

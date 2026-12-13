@@ -20,7 +20,7 @@
 
       <a mat-flat-button routerLink="/kosarica" class="cart-btn">
         <span class="cart-label">Košarica</span>
-        <span class="cart-icon" [matBadge]="cartCount">
+        <span class="cart-icon" [matBadge]="cartCount()" [matBadgeHidden]="cartCount() === 0">
           <fa-icon [icon]="faCartShopping" />
         </span>
       </a>

@@ -194,13 +194,6 @@ export const USERS: User[] = [
   { id: 3, name: 'Admin LUMO', email: 'admin@lumo.si', role: 'admin' },
 ];
 
-/** Vsebina košarice (statični prikaz). */
-export const CART_ITEMS = [
-  { productId: 1, quantity: 1 },
-  { productId: 4, quantity: 2 },
-  { productId: 10, quantity: 1 },
-];
-
 export const ORDERS: Order[] = [
   {
     id: 1024,

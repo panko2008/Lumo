@@ -28,14 +28,14 @@
 
         <div class="buy">
           <span class="label">Količina:</span>
-          <app-quantity-selector [max]="product.stock" />
+          <app-quantity-selector [(value)]="quantity" [max]="product.stock" />
         </div>
 
         <div class="actions">
-          <button mat-flat-button class="lumo-btn">
+          <button mat-flat-button class="lumo-btn" (click)="addToCart()">
             <fa-icon [icon]="faCartPlus" /> V košarico
           </button>
-          <button mat-stroked-button class="lumo-btn">
+          <button mat-stroked-button class="lumo-btn" (click)="save()">
             <fa-icon [icon]="faHeart" /> Shrani
           </button>
         </div>

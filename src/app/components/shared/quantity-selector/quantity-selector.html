@@ -3,17 +3,17 @@
     mat-icon-button
     type="button"
     (click)="decrease()"
-    [disabled]="quantity() <= 1"
+    [disabled]="value() <= 1"
     aria-label="Zmanjšaj količino"
   >
     <fa-icon [icon]="faMinus" />
   </button>
-  <span class="value">{{ quantity() }}</span>
+  <span class="value">{{ value() }}</span>
   <button
     mat-icon-button
     type="button"
     (click)="increase()"
-    [disabled]="quantity() >= max()"
+    [disabled]="value() >= max()"
     aria-label="Povečaj količino"
   >
     <fa-icon [icon]="faPlus" />

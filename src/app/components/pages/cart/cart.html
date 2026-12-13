@@ -1,42 +1,71 @@
 <app-page-header title="Košarica" subtitle="Preglej izbrane izdelke in nadaljuj na zaključek nakupa." />
 
-<div class="container section layout">
-  <section class="panel">
-    <h3>Izdelki v košarici ({{ items.length }})</h3>
-    @for (item of items; track item.product.id) {
-      <app-cart-item [product]="item.product" [quantity]="item.quantity" />
-    }
-    <a mat-button routerLink="/trgovina" class="back">
-      <fa-icon [icon]="faArrowLeft" /> Nadaljuj z nakupovanjem
-    </a>
-  </section>
+@if (cart.lines().length) {
+  <div class="container section layout">
+    <section class="panel">
+      <div class="list-head">
+        <h3>Izdelki v košarici ({{ cart.count() }})</h3>
+        <button mat-button class="clear" (click)="clear()">
+          <fa-icon [icon]="faTrashCan" /> Izprazni
+        </button>
+      </div>
 
-  <aside class="panel summary">
-    <h3>Povzetek naročila</h3>
-    <div class="row"><span>Vmesna vsota</span><span>{{ subtotal | currency: 'EUR' }}</span></div>
-    <div class="row">
-      <span>Dostava</span>
-      <span>{{ shipping === 0 ? 'Brezplačno' : (shipping | currency: 'EUR') }}</span>
+      @for (line of cart.lines(); track line.product.id) {
+        <app-cart-item [product]="line.product" [quantity]="line.quantity" />
+      }
+
+      <a mat-button routerLink="/trgovina" class="back">
+        <fa-icon [icon]="faArrowLeft" /> Nadaljuj z nakupovanjem
+      </a>
+    </section>
+
+    <aside class="panel summary">
+      <h3>Povzetek naročila</h3>
+      <div class="row"><span>Vmesna vsota</span><span>{{ cart.subtotal() | currency: 'EUR' }}</span></div>
+      @if (discount() > 0) {
+        <div class="row discount">
+          <span><fa-icon [icon]="faTag" /> Popust ({{ appliedCode() }})</span>
+          <span>−{{ discount() | currency: 'EUR' }}</span>
+        </div>
+      }
+      <div class="row">
+        <span>Dostava</span>
+        <span>{{ cart.shipping() === 0 ? 'Brezplačno' : (cart.shipping() | currency: 'EUR') }}</span>
+      </div>
+      <mat-divider />
+      <div class="row total">
+        <span>Skupaj</span><span class="price">{{ total() | currency: 'EUR' }}</span>
+      </div>
+
+      <div class="code">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Koda za popust</mat-label>
+          <input matInput #codeInput placeholder="npr. LUMO10" (keyup.enter)="applyCode(codeInput)" />
+        </mat-form-field>
+        <button mat-stroked-button class="lumo-btn" (click)="applyCode(codeInput)">Uporabi</button>
+      </div>
+
+      <button mat-flat-button class="lumo-btn full-width checkout" (click)="checkout()">
+        <fa-icon [icon]="faLock" /> Zaključi nakup
+      </button>
+      <p class="muted note">Brezplačna dostava za naročila nad 40 €.</p>
+    </aside>
+  </div>
+} @else {
+  <div class="container section">
+    <div class="panel empty">
+      <fa-icon [icon]="faCartShopping" />
+      <h3>Košarica je prazna</h3>
+      <p class="muted">Dodaj izdelke iz trgovine in se vrni sem.</p>
+      <a mat-flat-button class="lumo-btn" routerLink="/trgovina">Oglej izdelke</a>
     </div>
-    <mat-divider />
-    <div class="row total"><span>Skupaj</span><span class="price">{{ total | currency: 'EUR' }}</span></div>
-
-    <mat-form-field appearance="outline" class="full-width" subscriptSizing="dynamic">
-      <mat-label>Koda za popust</mat-label>
-      <input matInput placeholder="npr. LUMO10" />
-    </mat-form-field>
-
-    <button mat-flat-button class="lumo-btn full-width checkout">
-      <fa-icon [icon]="faLock" /> Zaključi nakup
-    </button>
-    <p class="muted note">Za zaključek nakupa bo potrebna prijava (načrtovano v nadaljnjem razvoju).</p>
-  </aside>
-</div>
+  </div>
+}
 
 <div class="container section">
   <app-section-title title="Morda ti bo všeč" />
   <div class="grid">
-    @for (product of recommended; track product.id) {
+    @for (product of recommended(); track product.id) {
       <app-product-card [product]="product" layout="horizontal" />
     }
   </div>

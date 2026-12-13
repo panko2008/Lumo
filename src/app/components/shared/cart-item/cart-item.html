@@ -8,11 +8,21 @@
     <span class="muted unit">{{ product().price | currency: 'EUR' }} / kos</span>
   </div>
 
-  <app-quantity-selector [value]="quantity()" [max]="product().stock" />
+  <app-quantity-selector
+    [value]="quantity()"
+    (valueChange)="changeQuantity($event)"
+    [max]="product().stock"
+  />
 
   <span class="price total">{{ lineTotal() | currency: 'EUR' }}</span>
 
-  <button mat-icon-button class="remove" matTooltip="Odstrani iz košarice" aria-label="Odstrani">
+  <button
+    mat-icon-button
+    class="remove"
+    (click)="remove()"
+    matTooltip="Odstrani iz košarice"
+    aria-label="Odstrani"
+  >
     <fa-icon [icon]="faTrashCan" />
   </button>
 </div>
