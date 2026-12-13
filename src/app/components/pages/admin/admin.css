@@ -1,0 +1,99 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.tabs {
+  padding: 8px 0 0;
+  overflow: hidden;
+}
+
+.tab-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 8px;
+}
+
+.tab-head h3 {
+  font-size: 1.1rem;
+}
+
+.tab-head button {
+  white-space: nowrap;
+}
+
+.tab-head fa-icon {
+  margin-right: 6px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  padding: 0 8px 12px;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+  background: transparent;
+}
+
+.thumb {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  border-radius: 8px;
+  color: var(--lumo-primary);
+  vertical-align: middle;
+}
+
+.low {
+  color: #d97706;
+  font-weight: 700;
+}
+
+.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions button {
+  color: var(--lumo-muted);
+  font-size: 0.95rem;
+}
+
+.actions .delete:hover {
+  color: #d33;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lumo-primary-soft);
+  color: var(--lumo-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge.admin {
+  background: var(--lumo-ink);
+  color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

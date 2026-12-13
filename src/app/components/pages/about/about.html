@@ -1,0 +1,54 @@
+<app-page-header title="O nas" subtitle="Kdo smo in zakaj smo ustvarili LUMO." />
+
+<div class="container section">
+  <section class="intro">
+    <div>
+      <h2>Prostor, v katerem se dobro počutiš.</h2>
+      <p>
+        LUMO je mlada slovenska spletna trgovina z modernimi dodatki za sobo, delovni prostor in
+        gaming kotiček. Verjamemo, da lahko že nekaj premišljenih detajlov – prava luč, urejena
+        miza in nekaj dekoracije – popolnoma spremeni prostor.
+      </p>
+      <p>
+        Naša ponudba je razdeljena na razsvetljavo, desk setup, dekoracijo in gaming dodatke, da
+        hitro najdeš, kar potrebuješ.
+      </p>
+      <a mat-flat-button class="lumo-btn" routerLink="/trgovina">Oglej izdelke</a>
+    </div>
+    <div class="stats">
+      <div><strong>120+</strong><span>izdelkov</span></div>
+      <div><strong>4</strong><span>kategorije</span></div>
+      <div><strong>30</strong><span>dni za vračilo</span></div>
+      <div><strong>24 h</strong><span>odziv podpore</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <app-section-title title="Naše vrednote" />
+    <div class="values">
+      @for (value of values; track value.title) {
+        <div class="panel value">
+          <span class="icon"><fa-icon [icon]="value.icon" /></span>
+          <h3>{{ value.title }}</h3>
+          <p class="muted">{{ value.text }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section" id="pogoji">
+    <app-section-title title="Pogosta vprašanja" subtitle="Dostava, vračila in pogoji poslovanja.">
+      <fa-icon [icon]="faTruckFast" class="faq-icon" />
+    </app-section-title>
+    <mat-accordion>
+      @for (item of faq; track item.id) {
+        <mat-expansion-panel [id]="item.id">
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ item.q }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <p>{{ item.a }}</p>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </section>
+</div>

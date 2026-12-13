@@ -1,0 +1,18 @@
+<div class="item">
+  <a class="image" [routerLink]="['/izdelek', product().id]" [style.background]="product().tone">
+    <fa-icon [icon]="product().icon" />
+  </a>
+
+  <div class="info">
+    <a class="name" [routerLink]="['/izdelek', product().id]">{{ product().name }}</a>
+    <span class="muted unit">{{ product().price | currency: 'EUR' }} / kos</span>
+  </div>
+
+  <app-quantity-selector [value]="quantity()" [max]="product().stock" />
+
+  <span class="price total">{{ lineTotal() | currency: 'EUR' }}</span>
+
+  <button mat-icon-button class="remove" matTooltip="Odstrani iz košarice" aria-label="Odstrani">
+    <fa-icon [icon]="faTrashCan" />
+  </button>
+</div>

@@ -1,0 +1,63 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 18px;
+}
+
+.send {
+  justify-self: start;
+  height: 48px;
+}
+
+.send fa-icon {
+  margin-right: 8px;
+}
+
+.info {
+  display: grid;
+  gap: 16px;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.contact div {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact .muted {
+  font-size: 0.85rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--lumo-primary-soft);
+  color: var(--lumo-primary);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .send {
+    justify-self: stretch;
+  }
+}

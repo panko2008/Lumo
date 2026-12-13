@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.card {
+  height: 100%;
+  border-radius: var(--lumo-radius);
+  border-color: var(--lumo-border);
+  background: #fff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--lumo-shadow);
+  transform: translateY(-2px);
+}
+
+.image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  color: var(--lumo-primary);
+  font-size: 3.4rem;
+  text-decoration: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--lumo-ink);
+  text-decoration: none;
+}
+
+.name:hover {
+  color: var(--lumo-primary);
+}
+
+.price {
+  font-size: 1.35rem;
+}
+
+.add {
+  margin-top: auto;
+  white-space: nowrap;
+  padding: 0 16px;
+}
+
+.add fa-icon {
+  margin-right: 6px;
+}
+
+/* Vodoravna postavitev (domača stran) */
+.horizontal {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.horizontal .image {
+  width: 130px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+}
+
+.horizontal .body {
+  justify-content: center;
+  padding: 8px 8px 8px 4px;
+}
+
+.horizontal .add {
+  margin-top: 6px;
+  align-self: flex-start;
+}
+
+@media (max-width: 480px) {
+  .horizontal .image {
+    width: 110px;
+    font-size: 2.6rem;
+  }
+}

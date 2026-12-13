@@ -1,0 +1,18 @@
+<mat-card appearance="outlined" class="card" [class.horizontal]="layout() === 'horizontal'">
+  <a
+    class="image"
+    [routerLink]="['/izdelek', product().id]"
+    [style.background]="product().tone"
+    [attr.aria-label]="product().name"
+  >
+    <fa-icon [icon]="product().icon" />
+  </a>
+
+  <div class="body">
+    <a class="name" [routerLink]="['/izdelek', product().id]">{{ product().name }}</a>
+    <span class="price">{{ product().price | currency: 'EUR' }}</span>
+    <button mat-flat-button class="lumo-btn add">
+      <fa-icon [icon]="faCartPlus" /> V košarico
+    </button>
+  </div>
+</mat-card>

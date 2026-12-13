@@ -1,0 +1,21 @@
+<div class="qty" role="group" aria-label="Količina">
+  <button
+    mat-icon-button
+    type="button"
+    (click)="decrease()"
+    [disabled]="quantity() <= 1"
+    aria-label="Zmanjšaj količino"
+  >
+    <fa-icon [icon]="faMinus" />
+  </button>
+  <span class="value">{{ quantity() }}</span>
+  <button
+    mat-icon-button
+    type="button"
+    (click)="increase()"
+    [disabled]="quantity() >= max()"
+    aria-label="Povečaj količino"
+  >
+    <fa-icon [icon]="faPlus" />
+  </button>
+</div>

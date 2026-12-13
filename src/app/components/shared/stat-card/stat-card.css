@@ -1,0 +1,36 @@
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--lumo-border);
+  border-radius: var(--lumo-radius);
+  height: 100%;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--lumo-primary-soft);
+  color: var(--lumo-primary);
+  font-size: 1.25rem;
+}
+
+.stat > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: var(--lumo-muted);
+}
+
+strong {
+  font-size: 1.45rem;
+}

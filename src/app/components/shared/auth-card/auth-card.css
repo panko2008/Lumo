@@ -1,0 +1,50 @@
+.auth {
+  display: grid;
+  place-items: center;
+  padding: 56px 16px;
+  background:
+    radial-gradient(circle at 15% 20%, var(--lumo-primary-soft) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, #e3ddff 0, transparent 45%);
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border-radius: 24px;
+  border-color: var(--lumo-border);
+  background: #fff;
+  box-shadow: var(--lumo-shadow);
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--lumo-primary);
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+p {
+  margin: 6px 0 0;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 18px;
+  }
+}

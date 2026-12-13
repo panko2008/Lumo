@@ -1,0 +1,122 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.toolbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lumo-border);
+  height: 76px;
+  padding: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--lumo-primary);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  margin: 0 auto;
+}
+
+.nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lumo-ink);
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--lumo-primary);
+}
+
+.nav a.active {
+  font-weight: 700;
+  border-bottom-color: var(--lumo-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions button fa-icon {
+  font-size: 1.1rem;
+  color: var(--lumo-ink);
+}
+
+.cart-btn {
+  --mat-button-filled-container-color: var(--lumo-primary-soft);
+  --mat-button-filled-label-text-color: var(--lumo-primary);
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cart-icon {
+  display: inline-block;
+  margin-left: 12px;
+}
+
+.menu-icon {
+  display: inline-block;
+  width: 22px;
+  margin-right: 8px;
+  color: var(--lumo-primary);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolbar {
+    height: 64px;
+  }
+
+  .logo {
+    font-size: 1.6rem;
+  }
+
+  .cart-label {
+    display: none;
+  }
+
+  .cart-icon {
+    margin-left: 0;
+  }
+}

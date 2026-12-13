@@ -1,0 +1,18 @@
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--lumo-border);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.qty button {
+  color: var(--lumo-primary);
+  font-size: 0.85rem;
+}
+
+.value {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+}

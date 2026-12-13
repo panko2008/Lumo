@@ -1,0 +1,24 @@
+<app-auth-card title="Prijava" subtitle="Dobrodošel nazaj v LUMO." [icon]="faRightToBracket">
+  <form class="form-grid" (submit)="$event.preventDefault()">
+    <mat-form-field appearance="outline">
+      <mat-label>E-pošta</mat-label>
+      <input matInput type="email" autocomplete="email" />
+      <fa-icon matSuffix [icon]="faEnvelope" class="suffix" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Geslo</mat-label>
+      <input matInput type="password" autocomplete="current-password" />
+      <fa-icon matSuffix [icon]="faLock" class="suffix" />
+    </mat-form-field>
+
+    <div class="options">
+      <mat-checkbox>Zapomni si me</mat-checkbox>
+      <a href="#">Pozabljeno geslo?</a>
+    </div>
+
+    <button mat-flat-button class="lumo-btn submit" type="submit">Prijava</button>
+  </form>
+
+  <p class="switch">Še nimaš računa? <a routerLink="/registracija">Registriraj se</a></p>
+</app-auth-card>

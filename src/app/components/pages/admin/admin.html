@@ -1,0 +1,126 @@
+<app-page-header title="Administracija" subtitle="Upravljanje izdelkov, naročil in uporabnikov." />
+
+<div class="container section">
+  <div class="stats">
+    <app-stat-card label="Izdelki" [value]="'' + products.length" [icon]="faBoxesStacked" />
+    <app-stat-card label="Naročila" [value]="'' + orders.length" [icon]="faReceipt" />
+    <app-stat-card label="Uporabniki" [value]="'' + users.length" [icon]="faUsers" />
+    <app-stat-card label="Prihodki" [value]="(revenue | currency: 'EUR') ?? ''" [icon]="faEuroSign" />
+  </div>
+
+  <mat-tab-group class="panel tabs" animationDuration="200ms">
+    <!-- Izdelki -->
+    <mat-tab label="Izdelki">
+      <div class="tab-head">
+        <h3>Seznam izdelkov</h3>
+        <button mat-flat-button class="lumo-btn"><fa-icon [icon]="faPlus" /> Nov izdelek</button>
+      </div>
+      <div class="table-wrap">
+        <table mat-table [dataSource]="products">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let p">{{ p.id }}</td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Ime</th>
+            <td mat-cell *matCellDef="let p">
+              <span class="thumb" [style.background]="p.tone"><fa-icon [icon]="p.icon" /></span>
+              {{ p.name }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef>Kategorija</th>
+            <td mat-cell *matCellDef="let p">{{ categoryName(p.category) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef>Cena</th>
+            <td mat-cell *matCellDef="let p">{{ p.price | currency: 'EUR' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="stock">
+            <th mat-header-cell *matHeaderCellDef>Zaloga</th>
+            <td mat-cell *matCellDef="let p" [class.low]="p.stock < 10">{{ p.stock }}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let p" class="actions">
+              <button mat-icon-button matTooltip="Uredi" aria-label="Uredi"><fa-icon [icon]="faPen" /></button>
+              <button mat-icon-button matTooltip="Izbriši" aria-label="Izbriši" class="delete">
+                <fa-icon [icon]="faTrashCan" />
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="productColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: productColumns"></tr>
+        </table>
+      </div>
+    </mat-tab>
+
+    <!-- Naročila -->
+    <mat-tab label="Naročila">
+      <div class="tab-head"><h3>Zadnja naročila</h3></div>
+      <div class="table-wrap">
+        <table mat-table [dataSource]="orders">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>Št.</th>
+            <td mat-cell *matCellDef="let o">#{{ o.id }}</td>
+          </ng-container>
+          <ng-container matColumnDef="user">
+            <th mat-header-cell *matHeaderCellDef>Kupec</th>
+            <td mat-cell *matCellDef="let o">{{ userName(o.userId) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Datum</th>
+            <td mat-cell *matCellDef="let o">{{ o.orderDate | date: 'd. M. yyyy' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef>Znesek</th>
+            <td mat-cell *matCellDef="let o">{{ o.total | currency: 'EUR' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let o"><span class="badge">{{ o.status }}</span></td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="orderColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: orderColumns"></tr>
+        </table>
+      </div>
+    </mat-tab>
+
+    <!-- Uporabniki -->
+    <mat-tab label="Uporabniki">
+      <div class="tab-head"><h3>Uporabniki in vloge</h3></div>
+      <div class="table-wrap">
+        <table mat-table [dataSource]="users">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let u">{{ u.id }}</td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Ime</th>
+            <td mat-cell *matCellDef="let u">{{ u.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>E-pošta</th>
+            <td mat-cell *matCellDef="let u">{{ u.email }}</td>
+          </ng-container>
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Vloga</th>
+            <td mat-cell *matCellDef="let u">
+              <span class="badge" [class.admin]="u.role === 'admin'">{{ u.role }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let u" class="actions">
+              <button mat-icon-button matTooltip="Uredi vlogo" aria-label="Uredi vlogo">
+                <fa-icon [icon]="faPen" />
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="userColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: userColumns"></tr>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

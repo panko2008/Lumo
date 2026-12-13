@@ -1,0 +1,55 @@
+<app-page-header title="Moj račun" [subtitle]="'Pozdravljena, ' + user.name + '!'" />
+
+<div class="container section">
+  <div class="stats">
+    <app-stat-card label="Naročila" [value]="'' + orders.length" [icon]="faBagShopping" />
+    <app-stat-card label="Skupaj porabljeno" [value]="(spent | currency: 'EUR') ?? ''" [icon]="faEuroSign" />
+    <app-stat-card label="Na poti" value="1" [icon]="faTruckFast" />
+  </div>
+
+  <mat-tab-group class="panel tabs" animationDuration="200ms">
+    <mat-tab label="Moja naročila">
+      <div class="orders">
+        @for (order of orders; track order.id) {
+          <div class="order">
+            <div class="order-head">
+              <strong>Naročilo #{{ order.id }}</strong>
+              <span class="muted">{{ order.orderDate | date: 'd. M. yyyy' }}</span>
+              <mat-chip-set>
+                <mat-chip [class]="'status ' + (order.status === 'Dostavljeno' ? 'done' : 'sent')">
+                  {{ order.status }}
+                </mat-chip>
+              </mat-chip-set>
+              <span class="price">{{ order.total | currency: 'EUR' }}</span>
+            </div>
+            <ul>
+              @for (item of order.items; track item.productId) {
+                <li>{{ item.quantity }} × {{ productName(item.productId) }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Osebni podatki">
+      <form class="form-grid profile" (submit)="$event.preventDefault()">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Ime in priimek</mat-label>
+            <input matInput [value]="user.name" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>E-pošta</mat-label>
+            <input matInput [value]="user.email" />
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Naslov za dostavo</mat-label>
+          <input matInput value="Slovenska cesta 10, 1000 Ljubljana" />
+        </mat-form-field>
+        <button mat-flat-button class="lumo-btn save" type="submit">Shrani spremembe</button>
+      </form>
+    </mat-tab>
+  </mat-tab-group>
+</div>

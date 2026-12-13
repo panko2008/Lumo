@@ -1,0 +1,84 @@
+.footer {
+  margin-top: 48px;
+  background: var(--lumo-ink);
+  color: #cfcbe3;
+  padding-top: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 32px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #b9a8ff;
+}
+
+.brand .muted {
+  color: #a9a4c4;
+  max-width: 280px;
+}
+
+h4 {
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+a {
+  color: #cfcbe3;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #fff;
+}
+
+.contact fa-icon {
+  color: #b9a8ff;
+  margin-right: 8px;
+}
+
+.social {
+  display: flex;
+  gap: 14px;
+  font-size: 1.3rem;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+  padding-top: 20px;
+  padding-bottom: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  color: #8e89a8;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,22 @@
+.suffix {
+  margin-right: 12px;
+  color: var(--lumo-muted);
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.submit {
+  height: 48px;
+}
+
+.switch {
+  text-align: center;
+  margin: 20px 0 0;
+  color: var(--lumo-muted);
+}

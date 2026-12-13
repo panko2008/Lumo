@@ -1,0 +1,66 @@
+<mat-toolbar class="toolbar">
+  <div class="container bar">
+    <a routerLink="/" class="logo" aria-label="LUMO domov">LUMO</a>
+
+    <nav class="nav" aria-label="Glavna navigacija">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="actions">
+      <button mat-icon-button [matMenuTriggerFor]="accountMenu" aria-label="Uporabniški račun">
+        <fa-icon [icon]="faUser" />
+      </button>
+
+      <a mat-flat-button routerLink="/kosarica" class="cart-btn">
+        <span class="cart-label">Košarica</span>
+        <span class="cart-icon" [matBadge]="cartCount">
+          <fa-icon [icon]="faCartShopping" />
+        </span>
+      </a>
+
+      <button
+        mat-icon-button
+        class="menu-toggle"
+        [matMenuTriggerFor]="mobileMenu"
+        aria-label="Odpri meni"
+      >
+        <fa-icon [icon]="faBars" />
+      </button>
+    </div>
+  </div>
+</mat-toolbar>
+
+<!-- Meni uporabniškega računa -->
+<mat-menu #accountMenu="matMenu" xPosition="before">
+  <a mat-menu-item routerLink="/prijava">
+    <fa-icon [icon]="faRightToBracket" class="menu-icon" /> Prijava
+  </a>
+  <a mat-menu-item routerLink="/registracija">
+    <fa-icon [icon]="faUserPlus" class="menu-icon" /> Registracija
+  </a>
+  <mat-divider />
+  <a mat-menu-item routerLink="/racun">
+    <fa-icon [icon]="faBoxOpen" class="menu-icon" /> Moj račun
+  </a>
+  <a mat-menu-item routerLink="/admin">
+    <fa-icon [icon]="faScrewdriverWrench" class="menu-icon" /> Administracija
+  </a>
+  <mat-divider />
+  <button mat-menu-item disabled>
+    <fa-icon [icon]="faRightFromBracket" class="menu-icon" /> Odjava
+  </button>
+</mat-menu>
+
+<!-- Navigacija za mobilne zaslone -->
+<mat-menu #mobileMenu="matMenu" xPosition="before">
+  @for (link of navLinks; track link.path) {
+    <a mat-menu-item [routerLink]="link.path">{{ link.label }}</a>
+  }
+</mat-menu>

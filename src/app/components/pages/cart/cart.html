@@ -1,0 +1,43 @@
+<app-page-header title="Košarica" subtitle="Preglej izbrane izdelke in nadaljuj na zaključek nakupa." />
+
+<div class="container section layout">
+  <section class="panel">
+    <h3>Izdelki v košarici ({{ items.length }})</h3>
+    @for (item of items; track item.product.id) {
+      <app-cart-item [product]="item.product" [quantity]="item.quantity" />
+    }
+    <a mat-button routerLink="/trgovina" class="back">
+      <fa-icon [icon]="faArrowLeft" /> Nadaljuj z nakupovanjem
+    </a>
+  </section>
+
+  <aside class="panel summary">
+    <h3>Povzetek naročila</h3>
+    <div class="row"><span>Vmesna vsota</span><span>{{ subtotal | currency: 'EUR' }}</span></div>
+    <div class="row">
+      <span>Dostava</span>
+      <span>{{ shipping === 0 ? 'Brezplačno' : (shipping | currency: 'EUR') }}</span>
+    </div>
+    <mat-divider />
+    <div class="row total"><span>Skupaj</span><span class="price">{{ total | currency: 'EUR' }}</span></div>
+
+    <mat-form-field appearance="outline" class="full-width" subscriptSizing="dynamic">
+      <mat-label>Koda za popust</mat-label>
+      <input matInput placeholder="npr. LUMO10" />
+    </mat-form-field>
+
+    <button mat-flat-button class="lumo-btn full-width checkout">
+      <fa-icon [icon]="faLock" /> Zaključi nakup
+    </button>
+    <p class="muted note">Za zaključek nakupa bo potrebna prijava (načrtovano v nadaljnjem razvoju).</p>
+  </aside>
+</div>
+
+<div class="container section">
+  <app-section-title title="Morda ti bo všeč" />
+  <div class="grid">
+    @for (product of recommended; track product.id) {
+      <app-product-card [product]="product" layout="horizontal" />
+    }
+  </div>
+</div>

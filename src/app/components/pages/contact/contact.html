@@ -1,0 +1,51 @@
+<app-page-header title="Kontakt" subtitle="Imaš vprašanje o izdelku ali naročilu? Piši nam." />
+
+<div class="container section layout">
+  <section class="panel">
+    <h3>Kontaktni obrazec</h3>
+    <!-- Obrazec je za zdaj samo vizualni osnutek (pošiljanje bo izvedeno prek REST API-ja). -->
+    <form class="form-grid" (submit)="$event.preventDefault()">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Ime in priimek</mat-label>
+          <input matInput required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>E-pošta</mat-label>
+          <input matInput type="email" required />
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Zadeva</mat-label>
+        <mat-select>
+          <mat-option value="izdelek">Vprašanje o izdelku</mat-option>
+          <mat-option value="narocilo">Moje naročilo</mat-option>
+          <mat-option value="vracilo">Vračilo</mat-option>
+          <mat-option value="drugo">Drugo</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Sporočilo</mat-label>
+        <textarea matInput rows="6" required></textarea>
+      </mat-form-field>
+
+      <button mat-flat-button class="lumo-btn send" type="submit">
+        <fa-icon [icon]="faPaperPlane" /> Pošlji sporočilo
+      </button>
+    </form>
+  </section>
+
+  <aside class="info">
+    @for (item of contacts; track item.label) {
+      <div class="panel contact">
+        <span class="icon"><fa-icon [icon]="item.icon" /></span>
+        <div>
+          <span class="muted">{{ item.label }}</span>
+          <strong>{{ item.value }}</strong>
+        </div>
+      </div>
+    }
+  </aside>
+</div>

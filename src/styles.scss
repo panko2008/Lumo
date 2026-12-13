@@ -1,0 +1,140 @@
+@use '@angular/material' as mat;
+
+/* ---------- Angular Material tema ---------- */
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: 'Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+        brand-family: 'Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      ),
+      density: 0,
+    )
+  );
+
+  /* LUMO barvna shema (iz osnutka) */
+  --lumo-primary: #6c47ff;
+  --lumo-primary-dark: #5530e6;
+  --lumo-primary-soft: #efebff;
+  --lumo-primary-softer: #f6f4ff;
+  --lumo-ink: #24213a;
+  --lumo-muted: #6f6b85;
+  --lumo-border: #e3e0f0;
+  --lumo-bg: #fbfaff;
+  --lumo-radius: 16px;
+  --lumo-shadow: 0 6px 24px rgba(76, 52, 180, 0.08);
+
+  /* Material komponente naj uporabljajo barvo LUMO */
+  --mat-sys-primary: var(--lumo-primary);
+  --mat-sys-surface: #ffffff;
+  --mat-sys-background: var(--lumo-bg);
+}
+
+/* ---------- Osnova ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--lumo-bg);
+  color: var(--lumo-ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--lumo-ink);
+}
+
+a {
+  color: var(--lumo-primary);
+}
+
+/* ---------- Skupni pomožni razredi ---------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.muted {
+  color: var(--lumo-muted);
+}
+
+.price {
+  font-weight: 700;
+  color: var(--lumo-primary);
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--lumo-border);
+  border-radius: var(--lumo-radius);
+  padding: 24px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Gumbi LUMO: zaobljeni, krepki, z velikimi črkami */
+.mat-mdc-unelevated-button.lumo-btn,
+.mat-mdc-outlined-button.lumo-btn {
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

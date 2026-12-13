@@ -1,0 +1,12 @@
+<section class="auth">
+  <mat-card appearance="outlined" class="card">
+    <div class="head">
+      <span class="icon"><fa-icon [icon]="icon()" /></span>
+      <h1>{{ title() }}</h1>
+      @if (subtitle()) {
+        <p class="muted">{{ subtitle() }}</p>
+      }
+    </div>
+    <ng-content />
+  </mat-card>
+</section>

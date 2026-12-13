@@ -1,0 +1,17 @@
+<a
+  class="category"
+  [class.large]="variant() === 'large'"
+  routerLink="/trgovina"
+  [queryParams]="{ kategorija: category().slug }"
+>
+  @if (variant() === 'large') {
+    <span class="icon"><fa-icon [icon]="category().icon" /></span>
+    <span class="number">{{ category().number }}</span>
+    <h3>{{ category().name }}</h3>
+    <p class="muted">{{ category().description }}</p>
+    <span class="more">{{ productCount() }} izdelkov <fa-icon [icon]="faArrowRight" /></span>
+  } @else {
+    <span class="number">{{ category().number }}</span>
+    <h3>{{ category().name }}</h3>
+  }
+</a>

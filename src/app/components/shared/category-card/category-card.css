@@ -1,0 +1,82 @@
+.category {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--lumo-border);
+  border-radius: var(--lumo-radius);
+  color: var(--lumo-ink);
+  text-decoration: none;
+  height: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.category:hover {
+  border-color: var(--lumo-primary);
+  box-shadow: var(--lumo-shadow);
+  transform: translateY(-2px);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--lumo-primary-soft);
+  color: var(--lumo-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Velika različica */
+.large {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px;
+}
+
+.large .icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--lumo-primary);
+  color: #fff;
+  font-size: 1.6rem;
+}
+
+.large .number {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.large h3 {
+  font-size: 1.35rem;
+  margin-top: 8px;
+}
+
+.large p {
+  margin: 0;
+}
+
+.more {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--lumo-primary);
+}
+
+.more fa-icon {
+  margin-left: 6px;
+}

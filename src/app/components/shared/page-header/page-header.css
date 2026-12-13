@@ -1,0 +1,47 @@
+.page-header {
+  background: linear-gradient(135deg, var(--lumo-primary-soft), var(--lumo-primary-softer));
+  border-bottom: 1px solid var(--lumo-border);
+  padding: 32px 0 36px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--lumo-muted);
+  margin-bottom: 14px;
+}
+
+.breadcrumb a {
+  color: var(--lumo-muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--lumo-primary);
+}
+
+.sep {
+  font-size: 0.65rem;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+p {
+  margin: 8px 0 0;
+  max-width: 640px;
+  color: var(--lumo-muted);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.7rem;
+  }
+}

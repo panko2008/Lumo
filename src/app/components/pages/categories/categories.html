@@ -1,0 +1,12 @@
+<app-page-header
+  title="Kategorije"
+  subtitle="Izberi področje, ki ga želiš preurediti, in poišči prave dodatke zanj."
+/>
+
+<div class="container section">
+  <div class="grid">
+    @for (category of categories; track category.slug) {
+      <app-category-card [category]="category" variant="large" />
+    }
+  </div>
+</div>

@@ -1,0 +1,91 @@
+@if (product(); as product) {
+  <app-page-header [title]="product.name" [breadcrumb]="'Trgovina / ' + product.name" />
+
+  <div class="container section">
+    <div class="detail">
+      <div class="image" [style.background]="product.tone">
+        <fa-icon [icon]="product.icon" />
+      </div>
+
+      <div class="info">
+        <mat-chip-set>
+          <mat-chip [routerLink]="['/trgovina']" [queryParams]="{ kategorija: product.category }">
+            {{ category()?.name }}
+          </mat-chip>
+        </mat-chip-set>
+
+        <h2>{{ product.name }}</h2>
+        <span class="price big">{{ product.price | currency: 'EUR' }}</span>
+        <p class="muted">{{ product.description }}</p>
+
+        @if (product.stock > 9) {
+          <p class="stock ok"><fa-icon [icon]="faCircleCheck" /> Na zalogi</p>
+        } @else {
+          <p class="stock low">
+            <fa-icon [icon]="faTriangleExclamation" /> Le še {{ product.stock }} kosov
+          </p>
+        }
+
+        <div class="buy">
+          <span class="label">Količina:</span>
+          <app-quantity-selector [max]="product.stock" />
+        </div>
+
+        <div class="actions">
+          <button mat-flat-button class="lumo-btn">
+            <fa-icon [icon]="faCartPlus" /> V košarico
+          </button>
+          <button mat-stroked-button class="lumo-btn">
+            <fa-icon [icon]="faHeart" /> Shrani
+          </button>
+        </div>
+
+        <p class="delivery muted"><fa-icon [icon]="faTruckFast" /> Brezplačna dostava nad 40 €</p>
+      </div>
+    </div>
+
+    <mat-tab-group class="tabs" animationDuration="200ms">
+      <mat-tab label="Opis">
+        <div class="tab">
+          <p>{{ product.description }}</p>
+          <p>
+            Vsi izdelki LUMO so izbrani tako, da se lepo ujemajo med seboj – razsvetljava,
+            dekoracija in dodatki za mizo skupaj ustvarijo enoten videz tvojega prostora.
+          </p>
+        </div>
+      </mat-tab>
+      <mat-tab label="Specifikacije">
+        <div class="tab">
+          <table class="specs">
+            <tr><th>Šifra izdelka</th><td>LUMO-{{ product.id }}</td></tr>
+            <tr><th>Kategorija</th><td>{{ category()?.name }}</td></tr>
+            <tr><th>Zaloga</th><td>{{ product.stock }} kosov</td></tr>
+            <tr><th>Garancija</th><td>2 leti</td></tr>
+          </table>
+        </div>
+      </mat-tab>
+      <mat-tab label="Dostava in vračilo">
+        <div class="tab">
+          <p>Pošiljanje v 1–2 delovnih dneh. Izdelek lahko vrneš v 30 dneh od prejema.</p>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+
+    @if (related().length) {
+      <section class="section">
+        <app-section-title title="Podobni izdelki" />
+        <div class="grid">
+          @for (item of related(); track item.id) {
+            <app-product-card [product]="item" />
+          }
+        </div>
+      </section>
+    }
+  </div>
+} @else {
+  <app-page-header title="Izdelek ne obstaja" />
+  <div class="container section">
+    <p>Izdelka ni bilo mogoče najti.</p>
+    <a mat-flat-button class="lumo-btn" routerLink="/trgovina">Nazaj v trgovino</a>
+  </div>
+}

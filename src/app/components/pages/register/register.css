@@ -1,0 +1,13 @@
+.terms {
+  margin: 4px 0 16px;
+}
+
+.submit {
+  height: 48px;
+}
+
+.switch {
+  text-align: center;
+  margin: 20px 0 0;
+  color: var(--lumo-muted);
+}

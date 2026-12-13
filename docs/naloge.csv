@@ -1,0 +1,27 @@
+Naslov;Opis;Teden;Stanje
+Izbira ideje in imena aplikacije;Ime LUMO, tema trgovine, kategorije izdelkov;1;Zaključeno
+Namen in ciljna skupina;Opis problema, ciljne skupine in rešitve v README;1;Zaključeno
+Funkcionalnosti in uporabniške vloge;Seznam funkcionalnosti, vloge gost/uporabnik/admin in tabela pravic;1;Zaključeno
+Podatkovni model (ER);Tabele USERS, PRODUCTS, ORDERS, ORDER_ITEMS in povezave;1;Zaključeno
+Osnutki zaslonov;Osnutek domače strani in žični osnutki ostalih zaslonov (docs/osnutki-zaslonov.pdf);1;Zaključeno
+Seznam in hierarhija komponent;Načrt komponent layout/shared/pages;1;Zaključeno
+Ustvarjanje Angular projekta in README;ng new lumo, začetni README.md;1;Zaključeno
+Generiranje komponent z Angular CLI;ng generate component za vse načrtovane komponente;2;Zaključeno
+Glava, navigacija in noga;Komponenti Header in Footer, vključeni v App;2;Zaključeno
+Poti (routing) in osnovni prikazi strani;app.routes.ts, prazni prikazi vseh strani;2;Zaključeno
+Organizacija datotek;Mape layout, shared, pages, models, data;2;Zaključeno
+Domača stran;Uvodni pas, prednosti, kategorije, izbrani izdelki;3;Zaključeno
+Trgovina in podrobnosti izdelka;Mreža izdelkov, filtri, iskanje, stran izdelka;3;Zaključeno
+Obrazci prijave, registracije in kontakta;Vizualni obrazci brez prave funkcionalnosti;3;Zaključeno
+Košarica;Postavke, povzetek naročila, koda za popust;3;Zaključeno
+Barvna shema, tipografija in odzivnost;Enoten slog in preverjanje na mobilnem zaslonu;3;Zaključeno
+Ločitev ponavljajočih elementov v komponente;ProductCard, CategoryCard, PageHeader, SectionTitle;4;Zaključeno
+Dodatne skupne komponente;QuantitySelector, CartItem, AuthCard, StatCard z input();4;Zaključeno
+Strani Moj račun in Administracija;Prikaz naročil, osebnih podatkov in tabel za admina;4;Zaključeno
+Posodobitev dokumentacije;Seznam komponent in dnevnik v README;4;Zaključeno
+Namestitev Angular Material;Tema M3 (vijolična), toolbar, button, card, form-field, select, menu, badge, tabs, table, chips, checkbox, expansion;5;Zaključeno
+Namestitev Font Awesome;angular-fontawesome, uvoz ikon v .ts, prikaz z fa-icon;5;Zaključeno
+Preverjanje prevedbe (ng build);Projekt se prevede brez napak;6;Zaključeno
+Preverjanje na računalniku in telefonu;Posnetki zaslona v docs/posnetki;6;Zaključeno
+Dopolnitev README;Navodila, načrt nadaljnjega razvoja;6;Zaključeno
+Predstavitev in oddaja;Kratka predstavitev, oddaja v Moodle;6;V delu

@@ -1,0 +1,65 @@
+<app-page-header
+  title="Trgovina"
+  [subtitle]="activeCategory()?.description ?? 'Vsi izdelki za tvojo sobo, delovni prostor in gaming kotiček.'"
+/>
+
+<div class="container section layout">
+  <!-- Stranska vrstica s filtri -->
+  <aside class="panel sidebar">
+    <h3><fa-icon [icon]="faFilter" /> Kategorije</h3>
+    <ul>
+      <li>
+        <a routerLink="/trgovina" [class.active]="!activeCategory()">
+          Vsi izdelki <span>{{ totalCount }}</span>
+        </a>
+      </li>
+      @for (category of categories; track category.slug) {
+        <li>
+          <a
+            routerLink="/trgovina"
+            [queryParams]="{ kategorija: category.slug }"
+            [class.active]="activeCategory()?.slug === category.slug"
+          >
+            {{ category.name }} <span>{{ countFor(category.slug) }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <section>
+    <!-- Iskanje in razvrščanje -->
+    <div class="toolbar">
+      <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+        <mat-label>Iskanje izdelkov...</mat-label>
+        <input matInput [value]="search()" (input)="onSearch($event)" />
+        <fa-icon matSuffix [icon]="faMagnifyingGlass" class="suffix" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="sort" subscriptSizing="dynamic">
+        <mat-label>Razvrsti</mat-label>
+        <mat-select [value]="sort()" (valueChange)="sort.set($event)">
+          <mat-option value="priporoceno">Priporočeno</mat-option>
+          <mat-option value="cena-narascajoce">Cena: od najnižje</mat-option>
+          <mat-option value="cena-padajoce">Cena: od najvišje</mat-option>
+          <mat-option value="ime">Ime (A–Ž)</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <p class="muted count">Prikazanih izdelkov: {{ products().length }}</p>
+
+    @if (products().length) {
+      <div class="grid">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    } @else {
+      <div class="panel empty">
+        <fa-icon [icon]="faBoxOpen" />
+        <p>Ni izdelkov, ki ustrezajo iskanju.</p>
+      </div>
+    }
+  </section>
+</div>
